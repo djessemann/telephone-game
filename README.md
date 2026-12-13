@@ -4,6 +4,8 @@ A pass-the-phone drawing and guessing game for one phone and a room full of peop
 
 Play: https://djessemann.github.io/telephone-game/
 
+For 2 to 10 players on one phone. Before each game you pick the number of players, turns per player and time per turn. With 2 players the game writes the first prompt.
+
 On a phone, use "Add to Home Screen" to install it. It runs full screen and works offline after the first visit.
 
 ## Files
