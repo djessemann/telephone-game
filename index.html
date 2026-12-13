@@ -85,7 +85,7 @@ input:focus-visible,textarea:focus-visible{outline:0}
 .sq{width:44px;height:44px;border:var(--s) solid var(--ink);background:transparent;font-family:var(--hf);font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
 .sq:active{background:var(--ink);color:#fff}
 .sq:disabled{opacity:.25}
-.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
 .seg button{height:44px;border:var(--s) solid var(--ink);background:transparent;font-family:var(--hf);font-size:15px;cursor:pointer;padding:0}
 .seg button[aria-pressed=true]{background:var(--ink);color:#fff}
 /* how to */
@@ -524,7 +524,9 @@ const store = {
   get(k, d) { try { const v = localStorage.getItem('tsk.' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
   set(k, v) { try { localStorage.setItem('tsk.' + k, JSON.stringify(v)); return true; } catch (e) { return false; } }
 };
-let settings = Object.assign({ spp: 1, time: 60 }, store.get('settings', {}));
+// chosen on the setup screen before every game
+const SETUP_DEFAULT = { n: 2, spp: 2, time: 30 };
+let settings = Object.assign({}, SETUP_DEFAULT);
 let lastNames = store.get('names', []);
 
 /* ---------- icons: simple geometry, 3px strokes ---------- */
@@ -663,7 +665,7 @@ function fit(el, max, min) {
 
 /* ---------- back button (android, browser) ---------- */
 let trapped = false;
-const PARENT = { menu: 'home', settings: 'menu', howto: 'menu', gallery: 'menu', players: 'home', chainView: 'gallery', chain: 'home' };
+const PARENT = { menu: 'home', howto: 'menu', gallery: 'menu', setup: 'home', players: 'setup', chainView: 'gallery', chain: 'home' };
 function trapBack() {
   if (current === 'home' || trapped) return;
   try { history.pushState({ tsk: 1 }, ''); trapped = true; } catch (e) {}
@@ -672,7 +674,7 @@ addEventListener('popstate', () => {
   trapped = false;
   if (layer.innerHTML) { layer.innerHTML = ''; trapBack(); return; }
   const p = PARENT[current];
-  if (p) { ({ home: screenHome, menu: screenMenu, gallery: screenGallery })[p](); }
+  if (p) { ({ home: screenHome, menu: screenMenu, gallery: screenGallery, setup: screenSetup })[p](); }
   else if (current !== 'home') { ACTS.quit(); }
   trapBack();
 });
@@ -689,14 +691,13 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
 
 /* ---------- game state ---------- */
 let game = null; // {players, total, steps:[{who,type,text|img}], idx, saved, id, auto}
-// with 2 players the game writes the first prompt, so play starts at the first drawing,
-// and everyone goes at least twice so the chain has room to drift
+// with 2 players the game writes the first prompt, so play starts at the first drawing
 const kindOf = (i) => i === 0 ? 'write' : (i % 2 ? 'draw' : 'guess');
 const whoAt = (i) => game.players[(i - game.auto) % game.players.length];
 const stepOf = (i) => `step ${i - game.auto + 1} of ${game.total - game.auto}`;
 function newGame(players) {
   const auto = players.length === 2 ? 1 : 0;
-  game = { id: Date.now(), players, auto, total: players.length * (auto ? Math.max(2, settings.spp) : settings.spp) + auto, steps: [], idx: auto, saved: false, done: false };
+  game = { id: Date.now(), players, auto, total: players.length * settings.spp + auto, steps: [], idx: auto, saved: false, done: false };
   if (auto) game.steps[0] = { who: 'the game', type: 'write', text: rand(PROMPTS) };
   keepAwake(true);
   screenPass();
@@ -736,49 +737,53 @@ function screenMenu() {
     <div class="mid"><nav class="menu-nav c" aria-label="menu">
         <button data-act="gallery">gallery</button>
         <button data-act="howto">how to</button>
-        <button data-act="settings">settings</button>
     </nav></div><div style="height:56px"></div></div>`, null, 'look');
 }
 
-/* ---------- settings ---------- */
-function screenSettings() {
-  const times = [0, 30, 60, 90];
-  show('settings', `<div class="scr">${backBar('settings', 'menu')}
+/* ---------- setup: chosen before every game ---------- */
+function screenSetup() {
+  const times = [30, 60, 0];
+  show('setup', `<div class="scr">${backBar('new game', 'home')}
     <div class="c" style="margin-top:40px;padding-bottom:8px">
-      <div class="setrow"><div class="set"><div><div class="lbl">steps per player</div><div class="sub" id="sppNote"></div></div>
-        <div class="step"><button class="sq" data-act="sppDown" aria-label="fewer steps per player">–</button><b id="spp" aria-live="polite"></b><button class="sq" data-act="sppUp" aria-label="more steps per player">+</button></div></div></div>
+      <div class="setrow"><div class="set"><div class="lbl">players</div>
+        <div class="step"><button class="sq" data-act="nDown" aria-label="fewer players">–</button><b id="np" aria-live="polite"></b><button class="sq" data-act="nUp" aria-label="more players">+</button></div></div></div>
+      <div class="setrow"><div class="set"><div><div class="lbl">turns per player</div><div class="sub" id="sppNote"></div></div>
+        <div class="step"><button class="sq" data-act="sppDown" aria-label="fewer turns per player">–</button><b id="spp" aria-live="polite"></b><button class="sq" data-act="sppUp" aria-label="more turns per player">+</button></div></div></div>
       <div class="setrow"><div class="lbl">time per turn</div><div class="sub">for writing, drawing and guessing</div>
         <div class="seg" role="group" aria-label="time per turn">${times.map((t) => `<button data-act="time" data-t="${t}" aria-pressed="false">${t ? t + 's' : 'off'}</button>`).join('')}</div></div>
-    </div></div>`, paintSettings, 'look');
+    </div>
+    <div class="foot"><button class="btn c" data-act="toNames">next</button></div></div>`, paintSetup, 'look');
 }
-function paintSettings() {
+function paintSetup() {
+  $('#np').textContent = settings.n;
+  $('[data-act=nDown]').disabled = settings.n <= MINP;
+  $('[data-act=nUp]').disabled = settings.n >= MAXP;
   $('#spp').textContent = settings.spp;
-  $('#sppNote').textContent = settings.spp === 1 ? '1 = everyone goes once' : `everyone goes ${settings.spp === 2 ? 'twice' : settings.spp + ' times'}`;
+  $('#sppNote').textContent = settings.spp === 1 ? 'everyone goes once' : `everyone goes ${settings.spp === 2 ? 'twice' : settings.spp + ' times'}`;
   $('[data-act=sppDown]').disabled = settings.spp <= 1;
   $('[data-act=sppUp]').disabled = settings.spp >= 3;
   $$('.seg button').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.t === settings.time)));
-  store.set('settings', settings);
 }
 
 /* ---------- players ---------- */
 let draftNames = null;
 function screenPlayers() {
-  if (!draftNames) draftNames = lastNames.length >= MINP ? lastNames.slice(0, MAXP) : ['', '', ''];
-  show('players', `<div class="scr">${backBar('players', 'home')}
-    <div class="c" style="margin-top:34px"><div class="plist" id="plist"></div>
-    <button class="link" data-act="addP" id="addP" style="padding-bottom:4px">+ add player</button></div>
+  // one row per player chosen on setup, filled with the names used last time
+  const prev = draftNames || lastNames;
+  draftNames = Array.from({ length: settings.n }, (_, i) => prev[i] || '');
+  show('players', `<div class="scr">${backBar('players', 'setup')}
+    <div class="c" style="margin-top:34px"><div class="plist" id="plist"></div></div>
     <div class="foot"><button class="btn c" data-act="start">start</button></div></div>`, paintPlayers, 'look');
 }
 function paintPlayers() {
   $('#plist').innerHTML = draftNames.map((n, i) => `<div class="prow"><span class="n">${i + 1}</span>
     <label><span class="sr">player ${i + 1} name</span>
     <input type="text" maxlength="16" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="next" data-i="${i}" placeholder="player ${i + 1}" value="${esc(n)}"></label>
-    ${draftNames.length > MINP ? `<button class="icon" data-act="delP" data-i="${i}" aria-label="remove player ${i + 1}" style="margin-right:-4px">${ICON.del}</button>` : ''}</div>`).join('');
+    </div>`).join('');
   $$('#plist input').forEach((inp) => {
     inp.oninput = () => { draftNames[+inp.dataset.i] = inp.value; };
     inp.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); const nx = $(`#plist input[data-i="${+inp.dataset.i + 1}"]`); nx ? nx.focus() : inp.blur(); } };
   });
-  $('#addP').style.visibility = draftNames.length >= MAXP ? 'hidden' : 'visible';
   queueEyes();
 }
 
@@ -1035,13 +1040,14 @@ function screenHowTo() {
 
 /* ---------- actions ---------- */
 const ACTS = {
-  home: screenHome, menu: screenMenu, settings: screenSettings, howto: screenHowTo, gallery: screenGallery,
-  play: () => { draftNames = null; screenPlayers(); },
-  sppDown: () => { settings.spp = Math.max(1, settings.spp - 1); paintSettings(); },
-  sppUp: () => { settings.spp = Math.min(3, settings.spp + 1); paintSettings(); },
-  time: (b) => { settings.time = +b.dataset.t; paintSettings(); },
-  addP: () => { if (draftNames.length < MAXP) { draftNames.push(''); paintPlayers(); $(`#plist input[data-i="${draftNames.length - 1}"]`).focus(); } },
-  delP: (b) => { draftNames.splice(+b.dataset.i, 1); paintPlayers(); },
+  home: screenHome, menu: screenMenu, howto: screenHowTo, gallery: screenGallery, setup: screenSetup,
+  play: () => { settings = Object.assign({}, SETUP_DEFAULT); draftNames = null; screenSetup(); },
+  nDown: () => { settings.n = Math.max(MINP, settings.n - 1); paintSetup(); },
+  nUp: () => { settings.n = Math.min(MAXP, settings.n + 1); paintSetup(); },
+  sppDown: () => { settings.spp = Math.max(1, settings.spp - 1); paintSetup(); },
+  sppUp: () => { settings.spp = Math.min(3, settings.spp + 1); paintSetup(); },
+  time: (b) => { settings.time = +b.dataset.t; paintSetup(); },
+  toNames: screenPlayers,
   start: () => {
     const names = draftNames.map((n, i) => n.trim() || 'player ' + (i + 1));
     lastNames = draftNames.map((n) => n.trim()); store.set('names', lastNames);
