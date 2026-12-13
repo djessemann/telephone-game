@@ -534,6 +534,7 @@ const ICON = {
   back: `<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="${INK}" stroke-width="3" stroke-linecap="square"><path d="M21 12H5M11.5 5L4.5 12l7 7"/></svg>`,
   x: `<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="${INK}" stroke-width="3"><path d="M2 2l16 16M18 2L2 18"/></svg>`,
   del: `<svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="${INK}" stroke-width="3"><path d="M1 1l10 10M11 1L1 11"/></svg>`,
+  inf: `<svg aria-hidden="true" width="28" height="14" viewBox="0 0 28 14" fill="none" stroke="currentColor" stroke-width="3" style="display:block;margin:auto"><path d="M14 7C11 2.2 3 1.5 3 7S11 11.8 14 7S25 1.5 25 7S17 11.8 14 7Z"/></svg>`,
   dice: `<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><rect x="1.5" y="1.5" width="17" height="17" fill="none" stroke="${INK}" stroke-width="3"/><circle cx="7" cy="7" r="2" fill="${INK}"/><circle cx="13" cy="13" r="2" fill="${INK}"/></svg>`,
   fill: `<svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22"><rect x="1.5" y="1.5" width="19" height="19" fill="none" stroke="${INK}" stroke-width="3"/><rect x="1.5" y="10" width="19" height="10.5" fill="${INK}"/></svg>`,
   undo: `<svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="${INK}" stroke-width="3" stroke-linejoin="miter"><path d="M8 3L3 8l5 5"/><path d="M3 8h9a6 6 0 0 1 6 6v6"/></svg>`,
@@ -750,7 +751,7 @@ function screenSetup() {
       <div class="setrow"><div class="set"><div><div class="lbl">turns per player</div><div class="sub" id="sppNote"></div></div>
         <div class="step"><button class="sq" data-act="sppDown" aria-label="fewer turns per player">–</button><b id="spp" aria-live="polite"></b><button class="sq" data-act="sppUp" aria-label="more turns per player">+</button></div></div></div>
       <div class="setrow"><div class="lbl">time per turn</div><div class="sub">for writing, drawing and guessing</div>
-        <div class="seg" role="group" aria-label="time per turn">${times.map((t) => `<button data-act="time" data-t="${t}" aria-pressed="false">${t ? t + 's' : 'off'}</button>`).join('')}</div></div>
+        <div class="seg" role="group" aria-label="time per turn">${times.map((t) => `<button data-act="time" data-t="${t}" aria-pressed="false"${t ? '' : ' aria-label="no time limit"'}>${t ? t + 's' : ICON.inf}</button>`).join('')}</div></div>
     </div>
     <div class="foot"><button class="btn c" data-act="toNames">next</button></div></div>`, paintSetup, 'look');
 }
