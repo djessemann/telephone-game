@@ -62,6 +62,12 @@ textarea{resize:none;padding:13px 14px;font-size:18px;line-height:1.45;display:b
 input:focus-visible,textarea:focus-visible{outline:0}
 .timer{font-family:var(--hf);font-size:21px;font-variant-numeric:tabular-nums;min-width:56px;text-align:right;letter-spacing:-.01em}
 .timer.low{color:var(--red)}
+.top .timer{visibility:hidden}.kb .top .timer{visibility:visible}
+.tbar{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.tbar .track{flex:1;height:30px;border:var(--s) solid var(--ink);background:#fff;position:relative;overflow:hidden}
+.tbar .track i{position:absolute;left:0;top:0;bottom:0;width:100%;background:var(--ink);transition:width .25s linear}
+.tbar.low .track i{background:var(--red)}
+.tbar .timer{font-size:34px;letter-spacing:-.03em;min-width:78px}
 /* home + menu */
 .title{font-size:56px}
 .menu-nav{display:flex;flex-direction:column;width:100%;padding:8px 0 40px}
@@ -133,7 +139,8 @@ canvas.pad{display:block;width:100%;aspect-ratio:10/7;touch-action:none;cursor:c
 .flash{animation:fl .7s ease-out}
 @keyframes fl{0%{opacity:0}40%{opacity:1}}
 @media (prefers-reduced-motion:reduce){.flash{animation:none}}
-@media (max-height:700px){.swatches{margin-top:8px}.tools{margin-top:2px}.foot{padding-top:12px}.write-h{font-size:30px}}
+@media (max-height:700px){.swatches{margin-top:8px}.tools{margin-top:2px}.foot{padding-top:12px}.write-h{font-size:30px}
+.tbar{margin-bottom:8px;gap:10px}.tbar .track{height:14px}.tbar .timer{font-size:22px;min-width:54px}.scr:has(.tbar) .drawf{width:clamp(230px,calc((100dvh - 450px) * 10 / 7),100%)}}
 </style>
 </head>
 <body>
@@ -707,18 +714,24 @@ function endGame() { if (game) game.done = true; keepAwake(false); }
 
 /* ---------- timer on every turn ---------- */
 function startTimer(onEnd) {
-  const el = $('#timer'); if (!settings.time || !el) return;
-  const end = Date.now() + settings.time * 1000;
+  const els = [...document.querySelectorAll('.timer')], bar = $('.tbar'), fill = $('.tbar i');
+  if (!settings.time || !els.length) return;
+  const total = settings.time * 1000, end = Date.now() + total;
   const tick = () => {
-    const left = Math.max(0, Math.ceil((end - Date.now()) / 1000));
-    el.textContent = Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0');
-    el.classList.toggle('low', left <= 10);
+    const ms = Math.max(0, end - Date.now()), left = Math.ceil(ms / 1000);
+    const txt = Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0');
+    els.forEach((el) => { el.textContent = txt; el.classList.toggle('low', left <= 10); });
+    if (bar) bar.classList.toggle('low', left <= 10);
+    if (fill) fill.style.width = (ms / total * 100).toFixed(2) + '%';
     if (left === 0) { stopTimer(); onEnd(); }
   };
   tick(); timerId = setInterval(tick, 250);
 }
 function stopTimer() { if (timerId) { clearInterval(timerId); timerId = null; } }
-const timerEl = () => settings.time ? `<span class="timer" id="timer" role="timer" aria-label="time left"></span>` : '<span></span>';
+const timerEl = () => settings.time ? `<span class="timer" aria-hidden="true"></span>` : '<span></span>';
+const timerBar = () => settings.time ? `<div class="tbar"><div class="track" aria-hidden="true"><i></i></div><span class="timer" id="timer" role="timer" aria-label="time left"></span></div>` : '';
+/* the big timer sits above done; while the keyboard covers it, show the small one up top */
+if (window.visualViewport) { const kb = () => document.body.classList.toggle('kb', visualViewport.height < window.innerHeight * 0.75); visualViewport.addEventListener('resize', kb); }
 const turnBar = (i) => `<div class="top"><span>${esc(whoAt(i))} · ${stepOf(i)}</span>${timerEl()}</div>`;
 
 /* ---------- home + menu ---------- */
@@ -807,7 +820,7 @@ function screenWrite() {
       <h1 class="h write-h" id="wh">write something<br>to draw</h1>
       <textarea id="txt" rows="3" maxlength="${MAXT}" aria-labelledby="wh" autofocus autocapitalize="none" autocomplete="off" enterkeyhint="done"></textarea>
       <button class="link dice" data-act="dice" style="padding-top:2px">${ICON.dice}<span>give me one</span></button>
-    </div><div class="foot"><button class="btn" data-act="doneWrite" id="done" disabled>done</button></div></div>`, () => {
+    </div><div class="foot">${timerBar()}<button class="btn" data-act="doneWrite" id="done" disabled>done</button></div></div>`, () => {
     const t = $('#txt'), d = $('#done');
     t.oninput = () => { d.disabled = !t.value.trim(); };
     t.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); if (t.value.trim()) ACTS.doneWrite(); } };
@@ -826,7 +839,7 @@ function screenDraw() {
     <div class="frame drawf"><canvas class="pad" id="pad" width="${CW}" height="${CH}" role="img" aria-label="drawing area"></canvas></div>
     <div class="swatches" role="group" aria-label="colors">${COLORS.map((c, i) => `<button class="sw" data-act="color" data-i="${i}" aria-label="${CNAMES[i]}" aria-pressed="false"><i style="background:${c}"></i></button>`).join('')}</div>
     <div class="tools" role="group" aria-label="tools">${tools.map(([n, ic], i) => `<button class="tool" data-act="tool" data-i="${i}" aria-label="${n}" ${i < 4 ? 'aria-pressed="false"' : ''}><span class="box" hidden></span>${ic}</button>`).join('')}</div>
-    <div class="foot"><button class="btn" data-act="doneDraw">done</button></div></div>`, () => {
+    <div class="foot">${timerBar()}<button class="btn" data-act="doneDraw">done</button></div></div>`, () => {
     fitPrompt($('#prompt'));
     pad = makePad($('#pad'));
     paintTools();
@@ -908,7 +921,7 @@ function screenGuess() {
       <div class="frame"><img class="pic" src="${img}" alt="the drawing to guess"></div>
       <label style="display:flex;flex-direction:column;gap:9px;margin-top:20px"><span class="small">your guess</span>
         <textarea id="txt" rows="2" maxlength="${MAXT}" autocomplete="off" autocapitalize="none" enterkeyhint="done" autofocus></textarea></label>
-    </div><div class="foot"><button class="btn" data-act="doneGuess" id="done" disabled>done</button></div></div>`, () => {
+    </div><div class="foot">${timerBar()}<button class="btn" data-act="doneGuess" id="done" disabled>done</button></div></div>`, () => {
     const t = $('#txt'), d = $('#done');
     t.oninput = () => { d.disabled = !t.value.trim(); };
     t.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); if (t.value.trim()) ACTS.doneGuess(); } };
