@@ -689,13 +689,14 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
 
 /* ---------- game state ---------- */
 let game = null; // {players, total, steps:[{who,type,text|img}], idx, saved, id, auto}
-// with 2 players the game writes the first prompt, so play starts at the first drawing
+// with 2 players the game writes the first prompt, so play starts at the first drawing,
+// and everyone goes at least twice so the chain has room to drift
 const kindOf = (i) => i === 0 ? 'write' : (i % 2 ? 'draw' : 'guess');
 const whoAt = (i) => game.players[(i - game.auto) % game.players.length];
 const stepOf = (i) => `step ${i - game.auto + 1} of ${game.total - game.auto}`;
 function newGame(players) {
   const auto = players.length === 2 ? 1 : 0;
-  game = { id: Date.now(), players, auto, total: players.length * settings.spp + auto, steps: [], idx: auto, saved: false, done: false };
+  game = { id: Date.now(), players, auto, total: players.length * (auto ? Math.max(2, settings.spp) : settings.spp) + auto, steps: [], idx: auto, saved: false, done: false };
   if (auto) game.steps[0] = { who: 'the game', type: 'write', text: rand(PROMPTS) };
   keepAwake(true);
   screenPass();
