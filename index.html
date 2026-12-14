@@ -825,7 +825,7 @@ function screenWrite() {
   show('write', `<div class="scr">${turnBar(0)}
     <div style="display:flex;flex-direction:column;gap:18px;padding-top:36px">
       <h1 class="h write-h" id="wh">write something<br>to draw</h1>
-      <textarea id="txt" rows="3" maxlength="${MAXT}" placeholder="write something to draw" aria-labelledby="wh" autofocus autocapitalize="none" autocomplete="off" enterkeyhint="done"></textarea>
+      <textarea id="txt" rows="3" maxlength="${MAXT}" placeholder="start typing" aria-labelledby="wh" autofocus autocapitalize="none" autocomplete="off" enterkeyhint="done"></textarea>
       <button class="link dice" data-act="dice" style="padding-top:2px">${ICON.dice}<span>give me one</span></button>
     </div><div class="foot">${timerBar()}<button class="btn" data-act="doneWrite" id="done" disabled>done</button></div></div>`, () => {
     const t = $('#txt'), d = $('#done');
