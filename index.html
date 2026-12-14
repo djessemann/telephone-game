@@ -47,7 +47,7 @@ button{font:inherit;color:inherit;-webkit-appearance:none;appearance:none;border
 .btn:disabled{opacity:.3;cursor:default}
 .btn:disabled:active{background:var(--ink);border-color:var(--ink)}
 .btns{display:flex;flex-direction:column;gap:12px}
-.link{background:none;border:0;font-size:15px;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px;padding:12px 0;cursor:pointer;text-align:left}
+.link{background:none;border:0;font-size:15px;font-weight:700;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px;padding:12px 0;cursor:pointer;text-align:left}
 .icon{width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:none;border:0;cursor:pointer;padding:0;flex:none}
 .foot{margin-top:auto;padding-top:22px}
 .frame{border:var(--s) solid var(--ink);background:#fff;overflow:hidden}
@@ -568,6 +568,13 @@ const GLYPH = {
   squig: (i, flip) => `<path d="${SQUIG[i]}"${flip ? ' transform="scale(-1 1)"' : ''} fill="none" stroke="${INK}" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>`,
   phone: (flip) => `<path d="${RECEIVER}" fill="${INK}" transform="scale(${flip ? -0.95 : 0.95} 0.95)"/>`
 };
+const ICON_SET = [
+  `<circle r="23.5" fill="#fff" stroke="${INK}" stroke-width="3"/><circle cx="9" cy="-9" r="10" fill="${INK}"/>`,
+  GLYPH.squig(0, false), GLYPH.phone(false), GLYPH.pen(45),
+  `<circle r="23.5" fill="#fff" stroke="${INK}" stroke-width="3"/><circle r="11" fill="${RED}"/>`
+];
+const iconRow = (h) => `<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="${Math.round(h * ICON_SET.length * 68 / 54)}" height="${h}" viewBox="0 0 ${ICON_SET.length * 68} 54" style="display:block">${ICON_SET.map((g, i) => `<g transform="translate(${34 + i * 68} 27)">${g}</g>`).join('')}</svg>`;
+const when = (t) => { const d = new Date(t); return (d.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }) + ' · ' + d.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' })).toLowerCase(); };
 let eyeCfg = null; // {mode: 'look'|'shut'|'behold', seed, rogue: 'r,c', wink: 'r,c'|null|false, phones: ['r,c','r,c']}
 let eyeQueued = false;
 function setEyes(mode) { eyeCfg = mode ? { mode, seed: Math.floor(Math.random() * 1e9), rogue: null, wink: mode === 'look' && Math.random() < 0.6 ? null : false, phones: [] } : null; }
@@ -945,7 +952,7 @@ function itemHTML(s, cls = '') {
 }
 function screenRevealIntro() {
   show('behold', `<div class="scr"><div class="mid"><div class="c" style="padding:10px 0">
-    <h1 class="h behold flash target">behold!</h1>
+    <h1 class="h behold flash target">result</h1>
     <p style="margin:22px 0 0;font-size:15px;line-height:1.5">everyone gather round.<br>here’s how it went.</p></div></div>
     <div class="foot"><button class="btn c" data-act="revealNext">start</button></div></div>`, null, 'behold');
 }
@@ -968,8 +975,10 @@ function screenChain(entry, fromGallery) {
   if (!fromGallery) endGame();
   show(fromGallery ? 'chainView' : 'chain', `<div class="scr">${fromGallery ? backBar('', 'gallery') : '<div style="height:20px"></div>'}
     <div class="c" style="width:calc(100% - 118px);max-width:232px;padding-top:${fromGallery ? 4 : 16}px">
-      <h1 class="h" style="color:var(--red);font-size:50px;letter-spacing:-.045em">behold!</h1>
-      <div style="font-size:12px;line-height:1.5;margin-top:12px;overflow-wrap:anywhere">${esc(summary(st))}</div>
+      <h1 class="h" style="font-size:22px;letter-spacing:-.03em;white-space:nowrap">telephone sketch</h1>
+      <div style="font-size:13px;margin-top:6px">${esc(when(entry.date || entry.id))}</div>
+      <div style="margin-top:14px">${iconRow(30)}</div>
+      <div style="font-size:12px;line-height:1.5;margin-top:14px;overflow-wrap:anywhere">${esc(summary(st))}</div>
     </div>
     <div class="c" style="margin-top:12px">${st.map((s, i) => `<div class="item"><div class="who">${esc(s.who)} ${verb(s)}</div>${itemHTML(s, i === lastI && i > 0 ? 'last' : '')}</div>`).join('')}</div>
     <div class="btns c" style="margin-top:32px">
@@ -997,21 +1006,22 @@ async function chainPNG(entry) {
   const blocks = entry.steps.map((s) => s.type === 'draw' ? { s, h: 58 + IH } : { s, lines: wrap(s.text, TF, IW - 64), get h() { return 58 + this.lines.length * LH + 52; } });
   const imgs = await Promise.all(entry.steps.map((s) => s.type === 'draw' ? new Promise((res) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = s.img; }) : null));
   const sumLines = wrap(summary(entry.steps), '24px Archivo, sans-serif', W - 2 * P);
-  const GAP = 52, head = 232 + sumLines.length * 34 + 36;
-  const H = head + blocks.reduce((a, b) => a + b.h, 0) + GAP * (blocks.length - 1) + 140;
+  const GAP = 52, SUMY = 300, head = SUMY + sumLines.length * 34 + 36;
+  const H = head + blocks.reduce((a, b) => a + b.h, 0) + GAP * (blocks.length - 1) + 72;
   const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
   const c = cv.getContext('2d');
   c.fillStyle = BG; c.fillRect(0, 0, W, H);
-  // header: behold! and a little block of eyes, one rogue
-  c.fillStyle = RED; c.font = '112px "Archivo Black", sans-serif'; c.textBaseline = 'alphabetic';
-  try { c.letterSpacing = '-5px'; } catch (e) {}
-  c.fillText('behold!', P - 4, 176);
+  // header: title, date and time, one of each icon
+  c.fillStyle = INK; c.textBaseline = 'alphabetic';
+  c.font = '48px "Archivo Black", sans-serif';
+  try { c.letterSpacing = '-1.5px'; } catch (e) {}
+  c.fillText('telephone sketch', P - 2, 104);
   try { c.letterSpacing = '0px'; } catch (e) {}
-  const eye = (x, y, rogue) => { c.beginPath(); c.arc(x, y, 47, 0, Math.PI * 2); c.fillStyle = '#fff'; c.fill(); c.lineWidth = S; c.strokeStyle = INK; c.stroke();
-    c.beginPath(); if (rogue) { c.arc(x, y, 22, 0, Math.PI * 2); c.fillStyle = RED; } else { c.arc(x + 18, y - 18, 20, 0, Math.PI * 2); c.fillStyle = INK; } c.fill(); };
-  eye(W - P - 47 - 126, 110, false); eye(W - P - 47, 110, true);
+  c.font = '26px Archivo, sans-serif'; c.fillText(when(entry.date || entry.id), P, 150);
+  const icons = await new Promise((res) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(iconRow(66)); });
+  if (icons) c.drawImage(icons, P, 184, icons.width, icons.height);
   c.fillStyle = INK; c.font = '24px Archivo, sans-serif';
-  sumLines.forEach((l, k) => c.fillText(l, P, 232 + k * 34));
+  sumLines.forEach((l, k) => c.fillText(l, P, SUMY + k * 34));
   let y = head;
   blocks.forEach((b, i) => {
     c.fillStyle = INK; c.fillRect(P, y, IW, S);
@@ -1021,7 +1031,6 @@ async function chainPNG(entry) {
     else { const bh = b.lines.length * LH + 52; c.fillStyle = '#fff'; c.fillRect(P, y, IW, bh); c.strokeRect(P + S / 2, y + S / 2, IW - S, bh - S); c.fillStyle = INK; c.font = TF; b.lines.forEach((l, k) => c.fillText(l, P + 32, y + 62 + k * LH)); y += bh; }
     y += GAP;
   });
-  c.fillStyle = INK; c.font = '26px "Archivo Black", sans-serif'; c.fillText('telephone sketch', P, H - 60);
   return new Promise((res) => cv.toBlob(res, 'image/png'));
 }
 async function saveImage(entry) {
