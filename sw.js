@@ -1,5 +1,5 @@
 // telephone sketch: offline support. Bump VERSION when files change.
-const VERSION = 'tsk-v10';
+const VERSION = 'tsk-v11';
 const SHELL = [
   './',
   'index.html',
