@@ -926,8 +926,8 @@ function screenGuess() {
     <div style="display:flex;flex-direction:column;padding-top:26px">
       <h1 class="h" style="font-size:42px;margin-bottom:18px">what is this?</h1>
       <div class="frame"><img class="pic" src="${img}" alt="the drawing to guess"></div>
-      <label style="display:flex;flex-direction:column;gap:9px;margin-top:20px"><span class="small">your guess</span>
-        <textarea id="txt" rows="2" maxlength="${MAXT}" placeholder="type your guess" autocomplete="off" autocapitalize="none" enterkeyhint="done" autofocus></textarea></label>
+      <label style="display:flex;flex-direction:column;margin-top:16px">
+        <textarea id="txt" rows="2" maxlength="${MAXT}" placeholder="type your guess" aria-label="your guess" autocomplete="off" autocapitalize="none" enterkeyhint="done" autofocus></textarea></label>
     </div><div class="foot">${timerBar()}<button class="btn" data-act="doneGuess" id="done" disabled>done</button></div></div>`, () => {
     const t = $('#txt'), d = $('#done');
     t.oninput = () => { d.disabled = !t.value.trim(); };
