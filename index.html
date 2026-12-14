@@ -825,7 +825,7 @@ function screenWrite() {
   show('write', `<div class="scr">${turnBar(0)}
     <div style="display:flex;flex-direction:column;gap:18px;padding-top:36px">
       <h1 class="h write-h" id="wh">write something<br>to draw</h1>
-      <textarea id="txt" rows="3" maxlength="${MAXT}" aria-labelledby="wh" autofocus autocapitalize="none" autocomplete="off" enterkeyhint="done"></textarea>
+      <textarea id="txt" rows="3" maxlength="${MAXT}" placeholder="write something to draw" aria-labelledby="wh" autofocus autocapitalize="none" autocomplete="off" enterkeyhint="done"></textarea>
       <button class="link dice" data-act="dice" style="padding-top:2px">${ICON.dice}<span>give me one</span></button>
     </div><div class="foot">${timerBar()}<button class="btn" data-act="doneWrite" id="done" disabled>done</button></div></div>`, () => {
     const t = $('#txt'), d = $('#done');
@@ -927,7 +927,7 @@ function screenGuess() {
       <h1 class="h" style="font-size:42px;margin-bottom:18px">what is this?</h1>
       <div class="frame"><img class="pic" src="${img}" alt="the drawing to guess"></div>
       <label style="display:flex;flex-direction:column;margin-top:16px">
-        <textarea id="txt" rows="2" maxlength="${MAXT}" placeholder="type your guess" aria-label="your guess" autocomplete="off" autocapitalize="none" enterkeyhint="done" autofocus></textarea></label>
+        <textarea id="txt" rows="2" maxlength="${MAXT}" placeholder="write your guess" aria-label="your guess" autocomplete="off" autocapitalize="none" enterkeyhint="done" autofocus></textarea></label>
     </div><div class="foot">${timerBar()}<button class="btn" data-act="doneGuess" id="done" disabled>done</button></div></div>`, () => {
     const t = $('#txt'), d = $('#done');
     t.oninput = () => { d.disabled = !t.value.trim(); };
