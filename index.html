@@ -23,124 +23,140 @@
 VOICE: playful party game, plain words; the personality is in the visuals
 IDEA: a room full of eyes watching one phone
 COLOUR and TYPE: #111 ink and #E8261C red on #EFEFEA; Archivo Black + Archivo
-LAYOUT: Swiss grid. A 6-column grid of eyes fills every empty cell, never on write, draw or guess
+LAYOUT: Swiss grid. All sizes are in --u units (1px on a phone, more on an upright tablet).
+        A 6-column grid of eyes (8 on a tablet) fills every empty cell, never on write, draw or guess
 */
 @font-face{font-family:'Archivo';src:url(fonts/archivo.woff2) format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
 @font-face{font-family:'Archivo Black';src:url(fonts/archivo-black.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
-:root{--bg:#EFEFEA;--ink:#111111;--red:#E8261C;--s:3px;--hf:'Archivo Black','Arial Black',Archivo,sans-serif;color-scheme:light}
+:root{--bg:#EFEFEA;--ink:#111111;--red:#E8261C;--u:1px;--d:var(--u);--s:calc(3*var(--u));--hf:'Archivo Black','Arial Black',Archivo,sans-serif;color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--bg);touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 html,body{margin:0;min-height:100%;color:var(--ink);font-family:Archivo,system-ui,-apple-system,sans-serif;font-weight:400;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
 body{background:var(--bg);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 button{font:inherit;color:inherit;-webkit-appearance:none;appearance:none;border-radius:0}
 #app{position:relative;max-width:430px;margin:0 auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
-.scr{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;padding:0 max(24px,calc(50% - 171px)) 22px}
+.scr{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;padding:0 max(calc(24*var(--u)),calc(50% - calc(171*var(--u)))) calc(22*var(--u))}
 .eyes{position:absolute;left:0;top:0;z-index:0;pointer-events:none;overflow:visible}
 .h{font-family:var(--hf);font-weight:400;letter-spacing:-.035em;line-height:.96;margin:0}
-.top{display:flex;align-items:center;justify-content:space-between;min-height:56px;font-size:14px;gap:8px}
-.top .ttl{font-family:var(--hf);font-size:21px;letter-spacing:-.02em;flex:1}
-.back{display:flex;align-items:center;gap:6px}
-.btn{display:flex;align-items:center;justify-content:center;height:58px;width:100%;border:var(--s) solid var(--ink);background:var(--ink);color:#fff;font-family:var(--hf);font-size:21px;letter-spacing:-.01em;cursor:pointer;padding:0 16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top{display:flex;align-items:center;justify-content:space-between;min-height:calc(56*var(--u));font-size:calc(14*var(--u));gap:calc(8*var(--u))}
+.top .ttl{font-family:var(--hf);font-size:calc(21*var(--u));letter-spacing:-.02em;flex:1}
+.back{display:flex;align-items:center;gap:calc(6*var(--u))}
+.btn{display:flex;align-items:center;justify-content:center;height:calc(58*var(--u));width:100%;border:var(--s) solid var(--ink);background:var(--ink);color:#fff;font-family:var(--hf);font-size:calc(21*var(--u));letter-spacing:-.01em;cursor:pointer;padding:0 calc(16*var(--u));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .btn:active{background:var(--red);border-color:var(--red)}
 .btn.out{background:transparent;color:var(--ink)}
 .btn.out:active{background:var(--ink);color:#fff;border-color:var(--ink)}
 .btn:disabled{opacity:.3;cursor:default}
 .btn:disabled:active{background:var(--ink);border-color:var(--ink)}
-.btns{display:flex;flex-direction:column;gap:12px}
-.link{background:none;border:0;font-size:15px;font-weight:700;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px;padding:12px 0;cursor:pointer;text-align:left}
-.icon{width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:none;border:0;cursor:pointer;padding:0;flex:none}
-.foot{margin-top:auto;padding-top:22px}
+.btns{display:flex;flex-direction:column;gap:calc(12*var(--u))}
+.link{background:none;border:0;font-size:calc(15*var(--u));font-weight:700;text-decoration:underline;text-decoration-thickness:calc(1.5*var(--u));text-underline-offset:calc(4*var(--u));padding:calc(12*var(--u)) 0;cursor:pointer;text-align:left}
+.icon{width:calc(44*var(--u));height:calc(44*var(--u));display:flex;align-items:center;justify-content:center;background:none;border:0;cursor:pointer;padding:0;flex:none}
+.foot{margin-top:auto;padding-top:calc(22*var(--u))}
 .frame{border:var(--s) solid var(--ink);background:#fff;overflow:hidden}
-.drawf{width:clamp(260px,calc((100vh - 420px) * 10 / 7),100%);width:clamp(260px,calc((100dvh - 420px) * 10 / 7),100%);margin:0 auto}
+.drawf{width:clamp(calc(260*var(--u)),calc((100vh - calc(420*var(--u))) * 10 / 7),100%);width:clamp(calc(260*var(--u)),calc((100dvh - calc(420*var(--u))) * 10 / 7),100%);margin:0 auto}
 .pic{display:block;width:100%;aspect-ratio:10/7;background:#fff}
 .mid{flex:1;display:flex;flex-direction:column;justify-content:center}
-.small{font-size:13px}
+.small{font-size:calc(13*var(--u))}
 .spacer{flex:1}
-:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+:focus-visible{outline:calc(3*var(--u)) solid var(--red);outline-offset:calc(3*var(--u))}
 input[type=text],textarea{font:inherit;color:var(--ink);background:#fff;border:var(--s) solid var(--ink);border-radius:0;outline:0;width:100%;-webkit-user-select:text;user-select:text;-webkit-appearance:none;appearance:none}
-textarea{resize:none;padding:13px 14px;font-size:18px;line-height:1.45;display:block}
+textarea{resize:none;padding:calc(13*var(--u)) calc(14*var(--u));font-size:calc(18*var(--u));line-height:1.45;display:block}
 input:focus-visible,textarea:focus-visible{outline:0}
-.timer{font-family:var(--hf);font-size:21px;font-variant-numeric:tabular-nums;min-width:56px;text-align:right;letter-spacing:-.01em}
+.timer{font-family:var(--hf);font-size:calc(21*var(--u));font-variant-numeric:tabular-nums;min-width:calc(56*var(--u));text-align:right;letter-spacing:-.01em}
 .timer.low{color:var(--red)}
 .top .timer{visibility:hidden}.kb .top .timer{visibility:visible}
-.tbar{display:flex;align-items:center;gap:12px;margin-bottom:16px}
-.tbar .track{flex:1;height:30px;border:var(--s) solid var(--ink);background:#fff;position:relative;overflow:hidden}
+.tbar{display:flex;align-items:center;gap:calc(12*var(--u));margin-bottom:calc(16*var(--u))}
+.tbar .track{flex:1;height:calc(30*var(--u));border:var(--s) solid var(--ink);background:#fff;position:relative;overflow:hidden}
 .tbar .track i{position:absolute;left:0;top:0;bottom:0;width:100%;background:var(--ink);transition:width .25s linear}
 .tbar.low .track i{background:var(--red)}
-.tbar .timer{font-size:34px;letter-spacing:-.03em;min-width:78px}
+.tbar .timer{font-size:calc(34*var(--u));letter-spacing:-.03em;min-width:calc(78*var(--u))}
 /* home + menu */
-.title{font-size:56px}
-.menu-nav{display:flex;flex-direction:column;width:100%;padding:8px 0 40px}
-.menu-nav button{background:none;border:0;padding:0;height:68px;display:flex;align-items:center;font-family:var(--hf);font-size:40px;letter-spacing:-.035em;cursor:pointer;text-align:left;text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:8px}
+.title{font-size:calc(56*var(--d))}
+.menu-nav{display:flex;flex-direction:column;width:100%;padding:calc(8*var(--u)) 0 calc(40*var(--u))}
+.menu-nav button{background:none;border:0;padding:0;height:calc(68*var(--d));display:flex;align-items:center;font-family:var(--hf);font-size:calc(40*var(--d));letter-spacing:-.035em;cursor:pointer;text-align:left;text-decoration:underline;text-decoration-thickness:calc(4*var(--u));text-underline-offset:calc(8*var(--u))}
 .menu-nav button:active{color:var(--red)}
 /* players */
 .plist{border-top:var(--s) solid var(--ink)}
-.prow{display:flex;align-items:center;gap:8px;height:52px;border-bottom:var(--s) solid var(--ink)}
-.prow .n{width:28px;flex:none;font-family:var(--hf);font-size:14px;color:var(--red)}
+.prow{display:flex;align-items:center;gap:calc(8*var(--u));height:calc(52*var(--u));border-bottom:var(--s) solid var(--ink)}
+.prow .n{width:calc(28*var(--u));flex:none;font-family:var(--hf);font-size:calc(14*var(--u));color:var(--red)}
 .prow label{flex:1;display:flex}
-.prow input{border:0;background:transparent;padding:0;font-size:18px;height:44px;flex:1}
+.prow input{border:0;background:transparent;padding:0;font-size:calc(18*var(--u));height:calc(44*var(--u));flex:1}
 .prow input::placeholder,textarea::placeholder{color:#8a8a85;opacity:1}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* settings */
-.setrow{border-top:var(--s) solid var(--ink);padding:16px 0 18px}
-.set{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.lbl{font-family:var(--hf);font-size:18px;letter-spacing:-.01em}
-.sub{font-size:13px;margin-top:3px}
+.setrow{border-top:var(--s) solid var(--ink);padding:calc(16*var(--u)) 0 calc(18*var(--u))}
+.set{display:flex;align-items:center;justify-content:space-between;gap:calc(12*var(--u))}
+.lbl{font-family:var(--hf);font-size:calc(18*var(--u));letter-spacing:-.01em}
+.sub{font-size:calc(13*var(--u));margin-top:calc(3*var(--u))}
 .step{display:flex;align-items:center;gap:0}
-.step b{font-family:var(--hf);font-weight:400;width:46px;text-align:center;font-size:22px}
-.sq{width:44px;height:44px;border:var(--s) solid var(--ink);background:transparent;font-family:var(--hf);font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.step b{font-family:var(--hf);font-weight:400;width:calc(46*var(--u));text-align:center;font-size:calc(22*var(--u))}
+.sq{width:calc(44*var(--u));height:calc(44*var(--u));border:var(--s) solid var(--ink);background:transparent;font-family:var(--hf);font-size:calc(20*var(--u));cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
 .sq:active{background:var(--ink);color:#fff}
 .sq:disabled{opacity:.25}
-.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
-.seg button{height:44px;border:var(--s) solid var(--ink);background:transparent;font-family:var(--hf);font-size:15px;cursor:pointer;padding:0}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(8*var(--u));margin-top:calc(14*var(--u))}
+.seg button{height:calc(44*var(--u));border:var(--s) solid var(--ink);background:transparent;font-family:var(--hf);font-size:calc(15*var(--u));cursor:pointer;padding:0}
 .seg button[aria-pressed=true]{background:var(--ink);color:#fff}
 /* how to */
 .how{list-style:none;margin:0;padding:0;border-bottom:var(--s) solid var(--ink)}
-.how li{display:flex;gap:0;align-items:flex-start;border-top:var(--s) solid var(--ink);padding:14px 0 15px}
-.how .num{flex:none;width:44px;font-family:var(--hf);font-size:21px;color:var(--red);line-height:1.1}
-.how .t{font-size:16px;line-height:1.42;padding-top:1px}
+.how li{display:flex;gap:0;align-items:flex-start;border-top:var(--s) solid var(--ink);padding:calc(14*var(--u)) 0 calc(15*var(--u))}
+.how .num{flex:none;width:calc(44*var(--u));font-family:var(--hf);font-size:calc(21*var(--u));color:var(--red);line-height:1.1}
+.how .t{font-size:calc(16*var(--u));line-height:1.42;padding-top:calc(1*var(--u))}
 /* write / guess */
-.write-h{font-size:34px}
-.dice{display:flex;align-items:center;gap:12px;align-self:flex-start}
+.write-h{font-size:calc(34*var(--d))}
+.dice{display:flex;align-items:center;gap:calc(12*var(--u));align-self:flex-start}
 /* draw */
-.drawlbl{font-size:13px}
-.prompt{font-family:var(--hf);font-size:20px;line-height:1.12;letter-spacing:-.005em;margin-top:4px;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.drawlbl{font-size:calc(13*var(--u))}
+.prompt{font-family:var(--hf);font-size:calc(20*var(--u));line-height:1.12;letter-spacing:-.005em;margin-top:calc(4*var(--u));overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 canvas.pad{display:block;width:100%;aspect-ratio:10/7;touch-action:none;cursor:crosshair;background:#fff}
-.swatches{display:grid;grid-template-columns:repeat(5,44px);justify-content:space-between;row-gap:2px;margin-top:12px;padding-right:16px}
-.sw,.tool{position:relative;width:44px;height:44px;border:0;background:none;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center}
-.sw i{display:block;width:30px;height:30px;border-radius:50%;border:2px solid var(--ink)}
-.sw[aria-pressed=true]::after{content:'';position:absolute;left:1px;top:1px;width:42px;height:42px;border-radius:50%;border:var(--s) solid var(--red);box-sizing:border-box}
-.tools{display:grid;grid-template-columns:repeat(5,44px);justify-content:space-between;margin-top:6px;padding-right:16px}
-.tool{width:44px;height:52px}
-.tool .box{position:absolute;left:-4px;top:0;width:52px;height:52px;border:var(--s) solid var(--ink)}
+.swatches{display:grid;grid-template-columns:repeat(5,calc(44*var(--u)));justify-content:space-between;row-gap:calc(2*var(--u));margin-top:calc(12*var(--u));padding-right:calc(16*var(--u))}
+.sw,.tool{position:relative;width:calc(44*var(--u));height:calc(44*var(--u));border:0;background:none;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.sw i{display:block;width:calc(30*var(--u));height:calc(30*var(--u));border-radius:50%;border:calc(2*var(--u)) solid var(--ink)}
+.sw[aria-pressed=true]::after{content:'';position:absolute;left:calc(1*var(--u));top:calc(1*var(--u));width:calc(42*var(--u));height:calc(42*var(--u));border-radius:50%;border:var(--s) solid var(--red);box-sizing:border-box}
+.tools{display:grid;grid-template-columns:repeat(5,calc(44*var(--u)));justify-content:space-between;margin-top:calc(6*var(--u));padding-right:calc(16*var(--u))}
+.tool{width:calc(44*var(--u));height:calc(52*var(--u))}
+.tool .box{position:absolute;left:calc(-4*var(--u));top:0;width:calc(52*var(--u));height:calc(52*var(--u));border:var(--s) solid var(--ink)}
 /* reveal + chain */
-.dots{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.dots i{display:block;width:12px;height:12px;border-radius:50%;background:var(--ink)}
+.dots{display:flex;flex-wrap:wrap;gap:calc(8*var(--u));margin-top:calc(16*var(--u))}
+.dots i{display:block;width:calc(12*var(--u));height:calc(12*var(--u));border-radius:50%;background:var(--ink)}
 .dots i.o{background:#fff;border:var(--s) solid var(--ink)}
-.dots.many{gap:5px}.dots.many i{width:9px;height:9px}.dots.many i.o{border-width:2px}
-.txt{background:#fff;border:var(--s) solid var(--ink);padding:14px 16px 15px;font-size:18px;line-height:1.4;overflow-wrap:anywhere;-webkit-user-select:text;user-select:text}
-.txt.big{font-size:22px;padding:18px}
+.dots.many{gap:calc(5*var(--u))}.dots.many i{width:calc(9*var(--u));height:calc(9*var(--u))}.dots.many i.o{border-width:calc(2*var(--u))}
+.txt{background:#fff;border:var(--s) solid var(--ink);padding:calc(14*var(--u)) calc(16*var(--u)) calc(15*var(--u));font-size:calc(18*var(--u));line-height:1.4;overflow-wrap:anywhere;-webkit-user-select:text;user-select:text}
+.txt.big{font-size:calc(22*var(--u));padding:calc(18*var(--u))}
 .txt.last{border-color:var(--red)}
-.behold{color:var(--red);font-size:min(76px,19.5vw);letter-spacing:-.045em}
-.item{border-top:var(--s) solid var(--ink);padding-top:10px;margin-top:26px}
-.item .who{font-family:var(--hf);font-size:15px;letter-spacing:-.01em;margin-bottom:8px}
+.behold{color:var(--red);font-size:min(calc(76*var(--d)),19.5vw);letter-spacing:-.045em}
+.item{border-top:var(--s) solid var(--ink);padding-top:calc(10*var(--u));margin-top:calc(26*var(--u))}
+.item .who{font-family:var(--hf);font-size:calc(15*var(--u));letter-spacing:-.01em;margin-bottom:calc(8*var(--u))}
 /* gallery */
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 18px;padding-top:24px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(34*var(--u)) calc(18*var(--u));padding-top:calc(24*var(--u))}
 .card{display:flex;flex-direction:column;gap:0;text-align:left;background:none;border:0;padding:0;cursor:pointer;align-self:start}
-.card .cap{font-size:13px;line-height:1.3;overflow-wrap:anywhere;margin-top:12px}
-.card .date{font-family:var(--hf);font-size:12px;color:var(--red);margin-top:10px}
+.card .cap{font-size:calc(13*var(--u));line-height:1.3;overflow-wrap:anywhere;margin-top:calc(12*var(--u))}
+.card .date{font-family:var(--hf);font-size:calc(12*var(--u));color:var(--red);margin-top:calc(10*var(--u))}
 .card:active .frame{border-color:var(--red)}
-.empty{font-size:15px;line-height:1.55;margin:32px 0 0}
+.empty{font-size:calc(15*var(--u));line-height:1.55;margin:calc(32*var(--u)) 0 0}
+.irow svg{width:calc(189*var(--u));height:calc(30*var(--u))}
 /* sheet + toast */
-.veil{position:fixed;inset:0;background:rgba(239,239,234,.96);display:flex;align-items:center;justify-content:center;padding:24px;z-index:10}
-.sheet{width:100%;max-width:342px;display:flex;flex-direction:column;gap:12px}
-.sheet p{font-family:var(--hf);font-size:30px;letter-spacing:-.035em;line-height:1;margin:0 0 18px}
-.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 16px;font-size:14px;z-index:20;max-width:90vw;text-align:center}
+#layer{width:calc(100*var(--u))}
+.veil{position:fixed;inset:0;background:rgba(239,239,234,.96);display:flex;align-items:center;justify-content:center;padding:calc(24*var(--u));z-index:10}
+.sheet{width:100%;max-width:calc(342*var(--u));display:flex;flex-direction:column;gap:calc(12*var(--u))}
+.sheet p{font-family:var(--hf);font-size:calc(30*var(--u));letter-spacing:-.035em;line-height:1;margin:0 0 calc(18*var(--u))}
+.toast{position:fixed;left:50%;bottom:calc(calc(24*var(--u)) + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;padding:calc(12*var(--u)) calc(16*var(--u));font-size:calc(14*var(--u));z-index:20;max-width:90vw;text-align:center}
 .flash{animation:fl .7s ease-out}
 @keyframes fl{0%{opacity:0}40%{opacity:1}}
 @media (prefers-reduced-motion:reduce){.flash{animation:none}}
-@media (max-height:700px){.swatches{margin-top:8px}.tools{margin-top:2px}.foot{padding-top:12px}.write-h{font-size:30px}
-.tbar{margin-bottom:8px;gap:10px}.tbar .track{height:14px}.tbar .timer{font-size:22px;min-width:54px}.scr:has(.tbar) .drawf{width:clamp(230px,calc((100dvh - 450px) * 10 / 7),100%)}}
+@media (max-height:700px){.swatches{margin-top:calc(8*var(--u))}.tools{margin-top:calc(2*var(--u))}.foot{padding-top:calc(12*var(--u))}.write-h{font-size:calc(30*var(--u))}
+.tbar{margin-bottom:calc(8*var(--u));gap:calc(10*var(--u))}.tbar .track{height:calc(14*var(--u))}.tbar .timer{font-size:calc(22*var(--u));min-width:calc(54*var(--u))}.scr:has(.tbar) .drawf{width:clamp(calc(230*var(--u)),calc((100dvh - calc(450*var(--u))) * 10 / 7),100%)}}
+/* upright tablet (iPad): one layout unit grows with the screen, so everything scales together
+   and the page is about 580 units wide: 8 columns of eyes instead of 6 */
+@media (min-width:700px) and (min-height:800px) and (orientation:portrait){
+:root{--u:min(100vw / 580,100vh / 810);--d:calc(1.4*var(--u));--safe:calc(env(safe-area-inset-top) + env(safe-area-inset-bottom))}
+@supports (height:100svh){:root{--u:min(100vw / 580,100svh / 810)}}
+#app{max-width:none}
+.scr{padding:0 calc(7.27% - 13*var(--u)) calc(28*var(--u))}
+.drawf{width:min(100%,calc((100vh - 438*var(--u) - var(--safe)) * 10 / 7));width:min(100%,calc((100dvh - 438*var(--u) - var(--safe)) * 10 / 7))}
+.guessf{align-self:center;width:min(100%,calc((100vh - 420*var(--u) - var(--safe)) * 10 / 7));width:min(100%,calc((100dvh - 420*var(--u) - var(--safe)) * 10 / 7))}
+.swatches{grid-template-columns:repeat(10,calc(44*var(--u)));padding-right:0}
+.tools{padding-right:0}
+.grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
 </style>
 </head>
 <body>
@@ -537,17 +553,18 @@ let settings = Object.assign({}, SETUP_DEFAULT);
 let lastNames = store.get('names', []);
 
 /* ---------- icons: simple geometry, 3px strokes ---------- */
+const sz = (w, h) => `width:calc(${w}*var(--u));height:calc(${h}*var(--u))`; // icon size in layout units
 const ICON = {
-  back: `<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="${INK}" stroke-width="3" stroke-linecap="square"><path d="M21 12H5M11.5 5L4.5 12l7 7"/></svg>`,
-  x: `<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="${INK}" stroke-width="3"><path d="M2 2l16 16M18 2L2 18"/></svg>`,
-  del: `<svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="${INK}" stroke-width="3"><path d="M1 1l10 10M11 1L1 11"/></svg>`,
-  inf: `<svg aria-hidden="true" width="28" height="14" viewBox="0 0 28 14" fill="none" stroke="currentColor" stroke-width="3" style="display:block;margin:auto"><path d="M14 7C11 2.2 3 1.5 3 7S11 11.8 14 7S25 1.5 25 7S17 11.8 14 7Z"/></svg>`,
-  dice: `<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><rect x="1.5" y="1.5" width="17" height="17" fill="none" stroke="${INK}" stroke-width="3"/><circle cx="7" cy="7" r="2" fill="${INK}"/><circle cx="13" cy="13" r="2" fill="${INK}"/></svg>`,
-  fill: `<svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22"><rect x="1.5" y="1.5" width="19" height="19" fill="none" stroke="${INK}" stroke-width="3"/><rect x="1.5" y="10" width="19" height="10.5" fill="${INK}"/></svg>`,
-  undo: `<svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="${INK}" stroke-width="3" stroke-linejoin="miter"><path d="M8 3L3 8l5 5"/><path d="M3 8h9a6 6 0 0 1 6 6v6"/></svg>`,
-  dot: (r) => `<svg aria-hidden="true" width="${r * 2}" height="${r * 2}" viewBox="0 0 ${r * 2} ${r * 2}"><circle cx="${r}" cy="${r}" r="${r}" fill="${INK}"/></svg>`
+  back: `<svg aria-hidden="true" style="${sz(24, 24)}" viewBox="0 0 24 24" fill="none" stroke="${INK}" stroke-width="3" stroke-linecap="square"><path d="M21 12H5M11.5 5L4.5 12l7 7"/></svg>`,
+  x: `<svg aria-hidden="true" style="${sz(20, 20)}" viewBox="0 0 20 20" fill="none" stroke="${INK}" stroke-width="3"><path d="M2 2l16 16M18 2L2 18"/></svg>`,
+  del: `<svg aria-hidden="true" style="${sz(12, 12)}" viewBox="0 0 12 12" fill="none" stroke="${INK}" stroke-width="3"><path d="M1 1l10 10M11 1L1 11"/></svg>`,
+  inf: `<svg aria-hidden="true" style="${sz(28, 14)};display:block;margin:auto" viewBox="0 0 28 14" fill="none" stroke="currentColor" stroke-width="3"><path d="M14 7C11 2.2 3 1.5 3 7S11 11.8 14 7S25 1.5 25 7S17 11.8 14 7Z"/></svg>`,
+  dice: `<svg aria-hidden="true" style="${sz(20, 20)}" viewBox="0 0 20 20"><rect x="1.5" y="1.5" width="17" height="17" fill="none" stroke="${INK}" stroke-width="3"/><circle cx="7" cy="7" r="2" fill="${INK}"/><circle cx="13" cy="13" r="2" fill="${INK}"/></svg>`,
+  fill: `<svg aria-hidden="true" style="${sz(22, 22)}" viewBox="0 0 22 22"><rect x="1.5" y="1.5" width="19" height="19" fill="none" stroke="${INK}" stroke-width="3"/><rect x="1.5" y="10" width="19" height="10.5" fill="${INK}"/></svg>`,
+  undo: `<svg aria-hidden="true" style="${sz(22, 22)}" viewBox="0 0 22 22" fill="none" stroke="${INK}" stroke-width="3" stroke-linejoin="miter"><path d="M8 3L3 8l5 5"/><path d="M3 8h9a6 6 0 0 1 6 6v6"/></svg>`,
+  dot: (r) => `<svg aria-hidden="true" style="${sz(r * 2, r * 2)}" viewBox="0 0 ${r * 2} ${r * 2}"><circle cx="${r}" cy="${r}" r="${r}" fill="${INK}"/></svg>`
 };
-const backBar = (title, act) => `<div class="top c"><div class="back"><button class="icon" data-act="${act}" aria-label="back" style="margin-left:-10px">${ICON.back}</button>${title ? `<h1 class="ttl" style="margin:0;font-weight:400">${title}</h1>` : ''}</div></div>`;
+const backBar = (title, act) => `<div class="top c"><div class="back"><button class="icon" data-act="${act}" aria-label="back" style="margin-left:calc(-10*var(--u))">${ICON.back}</button>${title ? `<h1 class="ttl" style="margin:0;font-weight:400">${title}</h1>` : ''}</div></div>`;
 
 /* ---------- the eye grid ----------
    6 columns, 63px apart, rows 72px apart, first centre at (37, 50) on a 390px screen.
@@ -585,21 +602,24 @@ function cellRand(row, col, salt) {
   h = Math.imul(h ^ (h >>> 13), 1274126177) >>> 0; h = (h ^ (h >>> 16)) >>> 0;
   return h / 4294967296;
 }
+// one layout unit in px: 1 on a phone, bigger on an upright tablet (#layer is 100 units wide)
+const unit = () => parseFloat(getComputedStyle(layer).width) / 100 || 1;
+const isTablet = () => matchMedia('(min-width:700px) and (min-height:800px) and (orientation:portrait)').matches;
 function layoutEyes() {
   const old = $('.eyes', app); if (old) old.remove();
   if (!eyeCfg) return;
-  const W = app.clientWidth, H = app.offsetHeight, s = Math.min(1, W / 390);
+  const W = app.clientWidth, H = app.offsetHeight, s = Math.min(1, W / 390) * unit(), tab = isTablet();
   const cs = getComputedStyle(app), padT = parseFloat(cs.paddingTop) || 0, padB = parseFloat(cs.paddingBottom) || 0;
   const ar = app.getBoundingClientRect();
   const obs = $$('.c', app).map((el) => { const r = el.getBoundingClientRect(); return [r.left - ar.left, r.top - ar.top, r.right - ar.left, r.bottom - ar.top]; })
     .filter((o) => o[2] > o[0] && o[3] > o[1]);
-  const dx = 63 * s, dy = 72 * s, R = 25 * s, M = 14 * s;
-  const x0 = W / 2 - 2.5 * dx, y0 = padT + 50 * s;
+  const cols = tab ? 8 : 6, dx = tab ? W * 63 / 516 : 63 * s, dy = 72 * s, R = 25 * s, M = 14 * s;
+  const x0 = W / 2 - (cols - 1) / 2 * dx, y0 = padT + 50 * s;
   const hit = (x, y, o) => { const cx = Math.max(o[0], Math.min(x, o[2])), cy = Math.max(o[1], Math.min(y, o[3])); return (x - cx) ** 2 + (y - cy) ** 2 < (R + M) ** 2; };
   const cells = [], shift = eyeCfg.seed % 3;
   for (let row = 0; ; row++) {
     const y = y0 + row * dy; if (y + R > H - padB - 12 * s) break;
-    for (let col = 0; col < 6; col++) {
+    for (let col = 0; col < cols; col++) {
       const x = x0 + col * dx;
       // objects sit on a diagonal pattern so they spread evenly: one cell in three
       if (!obs.some((o) => hit(x, y, o))) cells.push({ k: row + ',' + col, row, col, x, y, obj: (col + 2 * row + shift) % 3 === 0 });
@@ -672,6 +692,13 @@ function ask(q, yes, no, onYes) {
   $('#sy').onclick = () => { layer.innerHTML = ''; onYes(); };
   $('#sn').focus();
 }
+// text sized by script: runs when a screen opens and when a tablet turns
+function refit() {
+  const n = $('#pname', app), p = $('#prompt', app), k = unit();
+  if (n) fit(n, (isTablet() ? 134 : 96) * k, 30 * k);
+  if (p) fitPrompt(p, k);
+}
+addEventListener('resize', refit);
 // fit one line of big type to the column
 function fit(el, max, min) {
   let size = max; el.style.fontSize = size + 'px';
@@ -745,27 +772,27 @@ const turnBar = (i) => `<div class="top"><span>${esc(whoAt(i))} · ${stepOf(i)}<
 function screenHome() {
   endGame();
   show('home', `<div class="scr">
-    <div style="flex:1.35;min-height:24px"></div>
+    <div style="flex:1.35;min-height:calc(24*var(--u))"></div>
     <h1 class="h title c" style="width:100%">telephone<br>sketch</h1>
-    <button class="btn c" data-act="play" style="width:220px;margin-top:56px">play</button>
-    <div class="spacer" style="min-height:40px"></div>
-    <div style="display:flex"><button class="link c" data-act="menu" style="font-family:var(--hf);font-size:26px;letter-spacing:-.02em;text-decoration-thickness:3px;text-underline-offset:6px;padding:14px 24px 8px 0">menu</button></div>
+    <button class="btn c" data-act="play" style="width:calc(220*var(--u));margin-top:calc(56*var(--u))">play</button>
+    <div class="spacer" style="min-height:calc(40*var(--u))"></div>
+    <div style="display:flex"><button class="link c" data-act="menu" style="font-family:var(--hf);font-size:calc(26*var(--u));letter-spacing:-.02em;text-decoration-thickness:calc(3*var(--u));text-underline-offset:calc(6*var(--u));padding:calc(14*var(--u)) calc(24*var(--u)) calc(8*var(--u)) 0">menu</button></div>
   </div>`, null, 'look');
 }
 function screenMenu() {
   show('menu', `<div class="scr">
-    <div class="top c" style="justify-content:flex-end"><button class="icon" data-act="home" aria-label="close menu" style="margin-right:-12px">${ICON.x}</button></div>
+    <div class="top c" style="justify-content:flex-end"><button class="icon" data-act="home" aria-label="close menu" style="margin-right:calc(-12*var(--u))">${ICON.x}</button></div>
     <div class="mid"><nav class="menu-nav c" aria-label="menu">
         <button data-act="gallery">gallery</button>
         <button data-act="howto">how to</button>
-    </nav></div><div style="height:56px"></div></div>`, null, 'look');
+    </nav></div><div style="height:calc(56*var(--u))"></div></div>`, null, 'look');
 }
 
 /* ---------- setup: chosen before every game ---------- */
 function screenSetup() {
   const times = [30, 60, 0];
   show('setup', `<div class="scr">${backBar('new game', 'home')}
-    <div class="c" style="margin-top:40px;padding-bottom:8px">
+    <div class="c" style="margin-top:calc(40*var(--u));padding-bottom:calc(8*var(--u))">
       <div class="setrow"><div class="set"><div class="lbl">players</div>
         <div class="step"><button class="sq" data-act="nDown" aria-label="fewer players">–</button><b id="np" aria-live="polite"></b><button class="sq" data-act="nUp" aria-label="more players">+</button></div></div></div>
       <div class="setrow"><div class="set"><div><div class="lbl">turns per player</div><div class="sub" id="sppNote"></div></div>
@@ -793,7 +820,7 @@ function screenPlayers() {
   const prev = draftNames || lastNames;
   draftNames = Array.from({ length: settings.n }, (_, i) => prev[i] || '');
   show('players', `<div class="scr">${backBar('players', 'setup')}
-    <div class="c" style="margin-top:34px"><div class="plist" id="plist"></div></div>
+    <div class="c" style="margin-top:calc(34*var(--u))"><div class="plist" id="plist"></div></div>
     <div class="foot"><button class="btn c" data-act="start">start</button></div></div>`, paintPlayers, 'look');
 }
 function paintPlayers() {
@@ -812,21 +839,21 @@ function paintPlayers() {
 function screenPass() {
   const name = whoAt(game.idx);
   show('pass', `<div class="scr">
-    <div class="top c"><button class="link" data-act="quit" style="padding-right:16px">quit</button><span>${stepOf(game.idx)}</span></div>
-    <div class="mid"><div class="c" style="padding:6px 0">
-      <div style="font-size:17px">pass to</div>
-      <h1 class="h" id="pname" style="font-size:96px;line-height:1.08;padding-bottom:4px;letter-spacing:-.045em;white-space:nowrap;overflow:hidden">${esc(name)}</h1>
-      <p style="margin:2px 0 0;font-size:15px;line-height:1.5">everyone else, look away.</p></div></div>
-    <div class="foot"><button class="btn c" data-act="go">i’m ${esc(name)}</button></div></div>`, () => fit($('#pname'), 96, 30), 'shut');
+    <div class="top c"><button class="link" data-act="quit" style="padding-right:calc(16*var(--u))">quit</button><span>${stepOf(game.idx)}</span></div>
+    <div class="mid"><div class="c" style="padding:calc(6*var(--u)) 0">
+      <div style="font-size:calc(17*var(--u))">pass to</div>
+      <h1 class="h" id="pname" style="font-size:calc(96*var(--d));line-height:1.08;padding-bottom:calc(4*var(--u));letter-spacing:-.045em;white-space:nowrap;overflow:hidden">${esc(name)}</h1>
+      <p style="margin:calc(2*var(--u)) 0 0;font-size:calc(15*var(--u));line-height:1.5">everyone else, look away.</p></div></div>
+    <div class="foot"><button class="btn c" data-act="go">i’m ${esc(name)}</button></div></div>`, refit, 'shut');
 }
 
 /* ---------- write (first step) ---------- */
 function screenWrite() {
   show('write', `<div class="scr">${turnBar(0)}
-    <div style="display:flex;flex-direction:column;gap:18px;padding-top:36px">
+    <div style="display:flex;flex-direction:column;gap:calc(18*var(--u));padding-top:calc(36*var(--u))">
       <h1 class="h write-h" id="wh">write something<br>to draw</h1>
       <textarea id="txt" rows="3" maxlength="${MAXT}" placeholder="start typing" aria-labelledby="wh" autofocus autocapitalize="none" autocomplete="off" enterkeyhint="done"></textarea>
-      <button class="link dice" data-act="dice" style="padding-top:2px">${ICON.dice}<span>give me one</span></button>
+      <button class="link dice" data-act="dice" style="padding-top:calc(2*var(--u))">${ICON.dice}<span>give me one</span></button>
     </div><div class="foot">${timerBar()}<button class="btn" data-act="doneWrite" id="done" disabled>done</button></div></div>`, () => {
     const t = $('#txt'), d = $('#done');
     t.oninput = () => { d.disabled = !t.value.trim(); };
@@ -842,23 +869,23 @@ function screenDraw() {
   const prompt = game.steps[game.idx - 1].text;
   const tools = [['small brush', ICON.dot(3.5)], ['medium brush', ICON.dot(6.5)], ['big brush', ICON.dot(10)], ['fill', ICON.fill], ['undo', ICON.undo]];
   show('draw', `<div class="scr">${turnBar(game.idx)}
-    <div style="margin:6px 0 12px"><div class="drawlbl">draw this:</div><div class="prompt" id="prompt">${esc(prompt)}</div></div>
+    <div style="margin:calc(6*var(--u)) 0 calc(12*var(--u))"><div class="drawlbl">draw this:</div><div class="prompt" id="prompt">${esc(prompt)}</div></div>
     <div class="frame drawf"><canvas class="pad" id="pad" width="${CW}" height="${CH}" role="img" aria-label="drawing area"></canvas></div>
     <div class="swatches" role="group" aria-label="colors">${COLORS.map((c, i) => `<button class="sw" data-act="color" data-i="${i}" aria-label="${CNAMES[i]}" aria-pressed="false"><i style="background:${c}"></i></button>`).join('')}</div>
     <div class="tools" role="group" aria-label="tools">${tools.map(([n, ic], i) => `<button class="tool" data-act="tool" data-i="${i}" aria-label="${n}" ${i < 4 ? 'aria-pressed="false"' : ''}><span class="box" hidden></span>${ic}</button>`).join('')}</div>
     <div class="foot">${timerBar()}<button class="btn" data-act="doneDraw">done</button></div></div>`, () => {
-    fitPrompt($('#prompt'));
+    refit();
     pad = makePad($('#pad'));
     paintTools();
     startTimer(() => ACTS.doneDraw());
   });
 }
 // long prompts: shrink until they fit in three lines
-function fitPrompt(el) {
-  el.style.display = 'block';
-  let size = 20;
+function fitPrompt(el, k) {
+  el.style.display = 'block'; el.style.fontSize = '';
+  let size = 20 * k;
   const lines = () => el.scrollHeight / (parseFloat(getComputedStyle(el).lineHeight) || size * 1.12);
-  while (size > 14 && lines() > 3.05) { size -= 1; el.style.fontSize = size + 'px'; }
+  while (size > 14 * k && lines() > 3.05) { size -= k; el.style.fontSize = size + 'px'; }
   el.style.display = '';
 }
 function paintTools() {
@@ -923,10 +950,10 @@ function flood(ctx, x, y, hex) {
 function screenGuess() {
   const img = game.steps[game.idx - 1].img;
   show('guess', `<div class="scr">${turnBar(game.idx)}
-    <div style="display:flex;flex-direction:column;padding-top:26px">
-      <h1 class="h" style="font-size:42px;margin-bottom:18px">what is this?</h1>
-      <div class="frame"><img class="pic" src="${img}" alt="the drawing to guess"></div>
-      <label style="display:flex;flex-direction:column;margin-top:16px">
+    <div style="display:flex;flex-direction:column;padding-top:calc(26*var(--u))">
+      <h1 class="h" style="font-size:calc(42*var(--d));margin-bottom:calc(18*var(--u))">what is this?</h1>
+      <div class="frame guessf"><img class="pic" src="${img}" alt="the drawing to guess"></div>
+      <label style="display:flex;flex-direction:column;margin-top:calc(16*var(--u))">
         <textarea id="txt" rows="2" maxlength="${MAXT}" placeholder="write your guess" aria-label="your guess" autocomplete="off" autocapitalize="none" enterkeyhint="done" autofocus></textarea></label>
     </div><div class="foot">${timerBar()}<button class="btn" data-act="doneGuess" id="done" disabled>done</button></div></div>`, () => {
     const t = $('#txt'), d = $('#done');
@@ -951,16 +978,16 @@ function itemHTML(s, cls = '') {
     : `<div class="txt ${cls}">${esc(s.text)}</div>`;
 }
 function screenRevealIntro() {
-  show('behold', `<div class="scr"><div class="mid"><div class="c" style="padding:10px 0">
+  show('behold', `<div class="scr"><div class="mid"><div class="c" style="padding:calc(10*var(--u)) 0">
     <h1 class="h behold flash target">result</h1>
-    <p style="margin:22px 0 0;font-size:15px;line-height:1.5">everyone gather round.<br>here’s how it went.</p></div></div>
+    <p style="margin:calc(22*var(--u)) 0 0;font-size:calc(15*var(--u));line-height:1.5">everyone gather round.<br>here’s how it went.</p></div></div>
     <div class="foot"><button class="btn c" data-act="revealNext">start</button></div></div>`, null, 'behold');
 }
 function screenReveal() {
   const s = game.steps[revealAt], last = revealAt === game.total - 1;
   show('reveal', `<div class="scr"><div class="top c"><span>the reveal</span><span>${revealAt + 1} of ${game.total}</span></div>
     <div class="mid"><div class="c flash">
-      <h1 class="h" style="font-size:34px;margin-bottom:14px;overflow-wrap:anywhere">${esc(s.who)} ${verb(s)}</h1>${itemHTML(s, 'big')}
+      <h1 class="h" style="font-size:calc(34*var(--d));margin-bottom:calc(14*var(--u));overflow-wrap:anywhere">${esc(s.who)} ${verb(s)}</h1>${itemHTML(s, 'big')}
       <div class="dots${game.total > 16 ? ' many' : ''}" aria-hidden="true">${game.steps.map((_, i) => `<i${i > revealAt ? ' class="o"' : ''}></i>`).join('')}</div>
     </div></div>
     <div class="foot"><button class="btn c" data-act="revealNext">${last ? 'see it all' : 'next'}</button></div></div>`, null, 'look');
@@ -973,19 +1000,19 @@ function screenChain(entry, fromGallery) {
   viewing = entry;
   const st = entry.steps, lastI = st.length - 1;
   if (!fromGallery) endGame();
-  show(fromGallery ? 'chainView' : 'chain', `<div class="scr">${fromGallery ? backBar('', 'gallery') : '<div style="height:20px"></div>'}
-    <div class="c" style="width:calc(100% - 118px);max-width:232px;padding-top:${fromGallery ? 4 : 16}px">
-      <h1 class="h" style="font-size:22px;letter-spacing:-.03em;white-space:nowrap">telephone sketch</h1>
-      <div style="font-size:13px;margin-top:6px">${esc(when(entry.date || entry.id))}</div>
-      <div style="margin-top:14px">${iconRow(30)}</div>
-      <div style="font-size:12px;line-height:1.5;margin-top:14px;overflow-wrap:anywhere">${esc(summary(st))}</div>
+  show(fromGallery ? 'chainView' : 'chain', `<div class="scr">${fromGallery ? backBar('', 'gallery') : '<div style="height:calc(20*var(--u))"></div>'}
+    <div class="c" style="width:calc(100% - calc(118*var(--u)));max-width:calc(232*var(--u));padding-top:${fromGallery ? 4 : 16}px">
+      <h1 class="h" style="font-size:calc(22*var(--u));letter-spacing:-.03em;white-space:nowrap">telephone sketch</h1>
+      <div style="font-size:calc(13*var(--u));margin-top:calc(6*var(--u))">${esc(when(entry.date || entry.id))}</div>
+      <div class="irow" style="margin-top:calc(14*var(--u))">${iconRow(30)}</div>
+      <div style="font-size:calc(12*var(--u));line-height:1.5;margin-top:calc(14*var(--u));overflow-wrap:anywhere">${esc(summary(st))}</div>
     </div>
-    <div class="c" style="margin-top:12px">${st.map((s, i) => `<div class="item"><div class="who">${esc(s.who)} ${verb(s)}</div>${itemHTML(s, i === lastI && i > 0 ? 'last' : '')}</div>`).join('')}</div>
-    <div class="btns c" style="margin-top:32px">
+    <div class="c" style="margin-top:calc(12*var(--u))">${st.map((s, i) => `<div class="item"><div class="who">${esc(s.who)} ${verb(s)}</div>${itemHTML(s, i === lastI && i > 0 ? 'last' : '')}</div>`).join('')}</div>
+    <div class="btns c" style="margin-top:calc(32*var(--u))">
       <button class="btn" data-act="saveImg">save image</button>
       ${fromGallery ? '' : '<button class="btn out" data-act="again">play again</button>'}
     </div>
-    <div style="display:flex;margin-top:4px">${fromGallery ? '<button class="link c" data-act="delChain">delete</button>' : '<button class="link c" data-act="home">home</button>'}</div>
+    <div style="display:flex;margin-top:calc(4*var(--u))">${fromGallery ? '<button class="link c" data-act="delChain">delete</button>' : '<button class="link c" data-act="home">home</button>'}</div>
   </div>`, null, 'look');
 }
 function saveToGallery() {
@@ -1057,7 +1084,7 @@ function screenGallery() {
 }
 function screenHowTo() {
   show('howto', `<div class="scr">${backBar('how to', 'menu')}
-    <ol class="how c" style="margin-top:40px">${HOWTO.map((t, k) => `<li><span class="num">${k + 1}</span><span class="t">${t}</span></li>`).join('')}</ol>
+    <ol class="how c" style="margin-top:calc(40*var(--u))">${HOWTO.map((t, k) => `<li><span class="num">${k + 1}</span><span class="t">${t}</span></li>`).join('')}</ol>
     <div class="foot"><button class="btn c" data-act="play">play</button></div></div>`, null, 'look');
 }
 
