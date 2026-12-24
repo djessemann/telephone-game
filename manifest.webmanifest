@@ -1,7 +1,7 @@
 {
   "name": "telephone sketch",
   "short_name": "telephone sketch",
-  "description": "A pass-the-phone drawing and guessing game for one phone and a room full of people.",
+  "description": "A pass-the-device drawing and guessing game for one device and a room full of people.",
   "id": "./",
   "start_url": "./",
   "scope": "./",

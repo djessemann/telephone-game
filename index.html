@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="telephone sketch">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="format-detection" content="telephone=no">
-<meta name="description" content="A pass-the-phone drawing and guessing game for one phone and a room full of people.">
+<meta name="description" content="A pass-the-device drawing and guessing game for one device and a room full of people.">
 <title>telephone sketch</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
@@ -21,7 +21,7 @@
 <style>
 /*
 VOICE: playful party game, plain words; the personality is in the visuals
-IDEA: a room full of eyes watching one phone
+IDEA: a room full of eyes watching one device
 COLOUR and TYPE: #111 ink and #E8261C red on #EFEFEA; Archivo Black + Archivo
 LAYOUT: Swiss grid. All sizes are in --u units (1px on a phone, more on an upright tablet).
         A 6-column grid of eyes (8 on a tablet) fills every empty cell, never on write, draw or guess
@@ -531,7 +531,7 @@ const PROMPTS = [
 const HOWTO = [
 'add everyone’s name.',
 'the first player writes something weird to draw.',
-'pass the phone. the next player draws it.',
+'pass the device. the next player draws it.',
 'pass again. the next player guesses what the drawing is.',
 'keep going: draw, guess, draw, guess.',
 'at the end, watch the whole chain fall apart.'
@@ -835,7 +835,7 @@ function paintPlayers() {
   queueEyes();
 }
 
-/* ---------- pass the phone ---------- */
+/* ---------- pass the device ---------- */
 function screenPass() {
   const name = whoAt(game.idx);
   show('pass', `<div class="scr">
